@@ -1,0 +1,15 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--bg:10 10 12;--fg:247 244 236;--accent:245 176 65;--sky:linear-gradient(#0A0A0C,#2a1c14,#8a5524)}
+:root[data-theme="light"]{--bg:247 244 236;--fg:22 20 18;--accent:138 90 0;--sky:linear-gradient(#cfe0ea,#f6e7cf,#e8b878)}
+html{scroll-behavior:smooth}
+body{margin:0;background:rgb(var(--bg));color:rgb(var(--fg));transition:background .4s,color .4s}
+.sky{background:var(--sky)}
+@supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+.rise{animation:rise .6s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise,.reveal{animation:none}}
+@layer components{
+ .glass{@apply pointer-events-auto border border-gold/25 bg-obsidian/70 backdrop-blur-md}
+ .btn{@apply pointer-events-auto whitespace-nowrap rounded-full border border-gold/25 bg-obsidian/70 px-4 py-2 text-xs text-ivory backdrop-blur transition-colors hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold}
+ .on{@apply border-gold bg-gold text-obsidian}
+}
