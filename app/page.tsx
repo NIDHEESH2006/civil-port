@@ -1,9 +1,11 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
-import { engineer, projects } from "@/lib/projectData";
+import dynamic from "next/dynamic";
+import { engineer } from "@/lib/projectData";
 
+const Unfold = dynamic(() => import("@/components/Unfold"), { ssr: false });
+const Showcase = dynamic(() => import("@/components/Showcase"), { ssr: false, loading: () => <section id="projects" className="h-dvh" /> });
 const FILM = "/videos/intro.mp4";
 // at = the second in the film where each chapter starts
 const chapters = [
@@ -87,6 +89,8 @@ export default function Home() {
         </div>
       </div>
 
+      <Unfold />
+
       <div className="bg-obsidian text-ivory">
         <section id="about" className="reveal px-6 py-28 md:px-20">
           <h2 className="max-w-3xl font-display text-3xl leading-snug md:text-5xl">We build from the ground up: foundations, steel, and the envelope that closes the structure.</h2>
@@ -117,17 +121,7 @@ export default function Home() {
           </ol>
         </section>
 
-        <section id="projects" className="reveal px-6 py-24 md:px-20">
-          <h2 className="font-display text-3xl md:text-5xl">Structures standing on their sites</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {projects.map((p, i) => (
-              <Link key={p.id} href={`/explore?p=${i}`} className="flex h-72 flex-col justify-end bg-gradient-to-br from-[#8a5524] to-[#0A0A0C] p-6 text-[#F7F4EC] transition-transform hover:-translate-y-2">
-                <h3 className="font-display text-2xl">{p.title}</h3>
-                <p className="mt-2 text-xs">Concept prototype · Explore in 3D</p>
-              </Link>
-            ))}
-          </div>
-        </section>
+        <Showcase />
 
         <section id="notes" className="reveal px-6 pb-24 md:px-20">
           <h2 className="font-display text-3xl md:text-5xl">Notes from the site</h2>

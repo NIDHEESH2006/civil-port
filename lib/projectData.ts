@@ -3,7 +3,7 @@ export const views = ["Overview", "Elevation", "Structural Detail", "Foundation"
 export type View = (typeof views)[number];
 type V3 = [number, number, number];
 export type Project = {
-  id: "bridge" | "tower" | "dam"; title: string; modelUrl?: string;
+  id: "villa" | "cottage" | "duplex"; title: string; modelUrl?: string;
   specs: Record<string, string>; cameras: Record<View, { pos: V3; target: V3 }>;
 };
 const cams = (detail: V3, focus: V3): Project["cameras"] => ({
@@ -12,13 +12,13 @@ const cams = (detail: V3, focus: V3): Project["cameras"] => ({
   "Structural Detail": { pos: detail, target: focus },
   Foundation: { pos: [9, 1.5, 9], target: [0, 0.5, 0] },
 });
-const spec = (type: string, size: string, load: string, material: string) => ({
-  "Structure type": type, "Span / height": size, "Load capacity": load,
+const spec = (type: string, area: string, floors: string, material: string) => ({
+  "Structure type": type, "Built-up area": area, Floors: floors,
   "Primary material": material, Location: "Placeholder city", "Completion year": "20XX",
 });
 // All figures are illustrative placeholders.
 export const projects: Project[] = [
-  { id: "bridge", title: "Sovereign Cable-Stayed Bridge", specs: spec("Cable-stayed bridge", "480 m span", "70 t vehicle", "Steel and M60 concrete"), cameras: cams([7, 6, 6], [3, 4, 0]) },
-  { id: "tower", title: "Imperial Commercial Tower", specs: spec("High-rise, core and outrigger", "212 m height", "5 kN/m² floor", "Composite steel"), cameras: cams([6, 8, 6], [0, 6, 0]) },
-  { id: "dam", title: "Crown Arch Dam", specs: spec("Double-curvature arch dam", "140 m height", "2.1 bn m³ storage", "Roller-compacted concrete"), cameras: cams([6, 7, -8], [0, 3, -1]) },
+  { id: "villa", title: "Courtyard Villa", specs: spec("Flat-roof modern villa", "3,200 sq ft", "Ground + 1", "RCC frame and brick"), cameras: cams([8, 6, 9], [0, 3, 0]) },
+  { id: "cottage", title: "Gable Family Home", specs: spec("Single-storey gable house", "1,400 sq ft", "Ground", "Brick and tiled roof"), cameras: cams([8, 6, 9], [0, 3, 0]) },
+  { id: "duplex", title: "Balcony Duplex", specs: spec("Two-storey duplex", "2,400 sq ft", "Ground + 1", "RCC frame and timber"), cameras: cams([8, 6, 9], [0, 3, 0]) },
 ];

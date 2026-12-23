@@ -8,7 +8,7 @@ import type { Project } from "@/lib/projectData";
 
 type Kind = "concrete" | "steel" | "gold" | "water";
 type Item = { g: THREE.BufferGeometry; k: Kind };
-const look = { concrete: ["#b9b4a8", 0.1, 0.8], steel: ["#5d6470", 0.9, 0.3], gold: ["#d9a441", 1, 0.25], water: ["#123a52", 0.6, 0.1] } as const;
+export const look = { concrete: ["#b9b4a8", 0.1, 0.8], steel: ["#5d6470", 0.9, 0.3], gold: ["#d9a441", 1, 0.25], water: ["#123a52", 0.6, 0.1] } as const;
 
 const box = (w: number, h: number, d: number, x: number, y: number, z: number, k: Kind = "concrete", ry = 0): Item =>
   ({ g: new THREE.BoxGeometry(w, h, d).rotateY(ry).translate(x, y, z), k });
@@ -20,7 +20,7 @@ function rod(a: number[], b: number[], r: number, k: Kind): Item {
   return { g: g.translate(...s.add(e).multiplyScalar(0.5).toArray()), k };
 }
 
-function build(id: Project["id"]): Item[] {
+export function build(id: Project["id"]): Item[] {
   const out: Item[] = [];
   if (id === "bridge") {
     out.push(box(18, 0.25, 2.4, 0, 2, 0), box(18, 0.02, 0.06, 0, 2.14, 0, "gold"));
