@@ -133,9 +133,11 @@ export default function Home() {
 
       <footer id="contact" className="px-6 py-28 text-center">
         <h2 className="font-display text-4xl text-gold md:text-6xl">Bring us the site</h2>
+        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed">Tell us where it is and what you want to build. We will take it from the first survey to handover.</p>
         {/* Replace with the real address. */}
         <a href="mailto:hello@example.com" className="btn on mt-8 inline-block">Email the studio</a>
-        <p className="mt-16 text-xs text-ivory/50">{engineer.name}, {engineer.line}</p>
+        <a href="#" className="mt-16 block text-xs hover:text-[#F5B041]">Back to top ↑</a>
+        <p className="mt-4 text-xs text-ivory/50">{engineer.name}, {engineer.line}</p>
       </footer>
     </main>
   );
