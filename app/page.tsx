@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { engineer } from "@/lib/projectData";
 
 const Unfold = dynamic(() => import("@/components/Unfold"), { ssr: false });
@@ -135,7 +136,10 @@ export default function Home() {
         <h2 className="font-display text-4xl text-gold md:text-6xl">Bring us the site</h2>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed">Tell us where it is and what you want to build. We will take it from the first survey to handover.</p>
         {/* Replace with the real address. */}
-        <a href="mailto:hello@example.com" className="btn on mt-8 inline-block">Email the studio</a>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="mailto:hello@example.com" className="btn on inline-block">Email the studio</a>
+          <Link href="/explore" className="btn inline-block">Explore in 3D</Link>
+        </div>
         <a href="#" className="mt-16 block text-xs hover:text-[#F5B041]">Back to top ↑</a>
         <p className="mt-4 text-xs text-ivory/50">{engineer.name}, {engineer.line}</p>
       </footer>
