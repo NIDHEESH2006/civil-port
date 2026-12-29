@@ -20,7 +20,7 @@ function rod(a: number[], b: number[], r: number, k: Kind): Item {
   return { g: g.translate(...s.add(e).multiplyScalar(0.5).toArray()), k };
 }
 
-export function build(id: Project["id"]): Item[] {
+export function build(id: string): Item[] {
   const out: Item[] = [];
   if (id === "bridge") {
     out.push(box(18, 0.25, 2.4, 0, 2, 0), box(18, 0.02, 0.06, 0, 2.14, 0, "gold"));
