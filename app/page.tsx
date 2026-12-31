@@ -140,7 +140,10 @@ export default function Home() {
           <a href="mailto:hello@example.com" className="btn on inline-block">Email the studio</a>
           <Link href="/explore" className="btn inline-block">Explore in 3D</Link>
         </div>
-        <a href="#" className="mt-16 block text-xs hover:text-[#F5B041]">Back to top ↑</a>
+        <nav aria-label="Footer" className="mx-auto mt-16 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 border-t border-current/20 pt-8 text-xs">
+          {links.filter((n) => n !== "Contact").map((n) => <a key={n} href={`#${n.toLowerCase()}`} className="hover:text-[#F5B041]">{n}</a>)}
+        </nav>
+        <a href="#" className="mt-8 block text-xs hover:text-[#F5B041]">Back to top ↑</a>
         <p className="mt-4 text-xs text-ivory/50">{engineer.name}, {engineer.line}</p>
       </footer>
     </main>
